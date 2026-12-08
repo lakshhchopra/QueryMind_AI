@@ -20,7 +20,7 @@ async def upload_schema(name: str, file: UploadFile = File(...)):
     schema_dict = schema_parser.build_schema_dictionary(parsed)
     schema_dict["name"] = name
     schemas_db[name] = schema_dict
-    return schema_dict
+    return {"name": name, "tables": list(schema_dict["tables"].keys())}
 
 @router.post("/paste")
 async def paste_schema(request: SchemaPasteRequest):
@@ -28,7 +28,7 @@ async def paste_schema(request: SchemaPasteRequest):
     schema_dict = schema_parser.build_schema_dictionary(parsed)
     schema_dict["name"] = request.name
     schemas_db[request.name] = schema_dict
-    return schema_dict
+    return {"name": request.name, "tables": list(schema_dict["tables"].keys())}
 
 @router.get("/tables/{name}")
 async def get_tables(name: str):

@@ -45,7 +45,7 @@ export const api = {
     }
   },
 
-  async pasteSchema(text: string, name: string): Promise<{ name: string; tables: string[] }> {
+  async pasteSchema(name: string, text: string): Promise<{ name: string; tables: string[] }> {
     try {
       const response = await apiClient.post('/schema/paste', { name, text });
       return response.data;
